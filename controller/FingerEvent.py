@@ -41,4 +41,29 @@ class FingerEvent:
         self.data = self.calnewdata.insertdata(self.data)
         return self.data
 
+    def check_up(self, data):
+        self.data = copy.deepcopy(data)
+        self.data = self.calnewdata.cal(self.data)
+        return self.data
+
+    def check_down(self, data):
+        self.data = copy.deepcopy(data)
+        self.data = self.rotatedata.roatedown(self.data)
+        self.data = self.calnewdata.cal(self.data)
+        self.data = self.rotatedata.roateup(self.data)
+        return self.data
+
+    def check_left(self, data):
+        self.data = copy.deepcopy(data)
+        self.data = self.rotatedata.roateright(self.data)
+        self.data = self.calnewdata.cal(self.data)
+        self.data = self.rotatedata.roateleft(self.data)
+        return self.data
+
+    def check_right(self, data):
+        self.data = copy.deepcopy(data)
+        self.data = self.rotatedata.roateleft(self.data)
+        self.data = self.calnewdata.cal(self.data)
+        self.data = self.rotatedata.roateright(self.data)
+        return self.data
 

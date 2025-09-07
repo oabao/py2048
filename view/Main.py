@@ -78,9 +78,9 @@ class MainWindow(QWidget):
                 self.data = self.fingerEvent.fingerright(self.data)
                 self.setdatasource()
             del event
-            if self.data == self.fingerEvent.fingerup(self.data) and self.data == self.fingerEvent.fingerdown(
-                    self.data) and self.data == self.fingerEvent.fingerleft(
-                self.data) and self.data == self.fingerEvent.fingerright(self.data):
+            if self.data == self.fingerEvent.check_up(self.data) and self.data == self.fingerEvent.check_down(
+                    self.data) and self.data == self.fingerEvent.check_left(
+                self.data) and self.data == self.fingerEvent.check_right(self.data):
                 print("游戏结束")
                 self.showsavemessagebox("游戏提示框",
                                         "<font size='13' color='red' face='隶书'>游戏已结束，是否保存游戏记录？</font>")
